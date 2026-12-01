@@ -4,8 +4,15 @@ import instagramIcon from "./assets/icon-instagram.webp";
 import tiktokIcon from "./assets/icon-tiktok.webp";
 import recycleBinIcon from "./assets/icon-recycle-bin.webp";
 import skwishimIcon from "./assets/icon-skwishim.webp";
+import yearlyTiktokerIcon from "./assets/icon-yearly-tiktoker.webp";
 
 export const links = [
+  {
+    title: "הצבעה לטיקטור השנה)",
+    url: "https://tm.ticketmaster.co.il/s/squashy-noyagabay",
+    icon: yearlyTiktokerIcon,
+    accent: "#e900af",
+  },
   {
     title: "כרטיסים לאירוע שלנו בחנוכה (עם סיכום הטרנדים השנתי!!)",
     url: "https://tm.ticketmaster.co.il/s/squashy-noyagabay",
