@@ -8,8 +8,8 @@ import yearlyTiktokerIcon from "./assets/icon-yearly-tiktoker.webp";
 
 export const links = [
   {
-    title: "הצבעה לטיקטוקרי השנה)",
-    url: "https://tm.ticketmaster.co.il/s/squashy-noyagabay",
+    title: "הצבעה לטיקטוקרי השנה של מאקו",
+    url: "https://story.mako.co.il/tiktokers2026",
     icon: yearlyTiktokerIcon,
     accent: "#e900af",
   },
