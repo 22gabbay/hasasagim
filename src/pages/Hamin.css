@@ -1,0 +1,129 @@
+.hamin-page {
+  min-height: 100svh;
+  padding: max(18px, env(safe-area-inset-top)) 14px max(22px, env(safe-area-inset-bottom));
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  background:
+    radial-gradient(circle at 50% 0%, rgba(255, 214, 160, 0.18), transparent 55%),
+    linear-gradient(180deg, #6b4226, #4a2c18);
+  color: #3b2414;
+}
+
+.hamin-card {
+  width: min(100%, 460px);
+  padding: 18px 14px 16px;
+  border: 6px solid #2e1a0d;
+  border-radius: 30px;
+  background: #fffaf2;
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+}
+
+.hamin-logo {
+  width: min(72vw, 280px);
+  display: block;
+  margin: 0 auto 14px;
+}
+
+.hamin-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.hamin-box {
+  padding: 14px 12px;
+  border-radius: 18px;
+  background: var(--box-bg);
+  text-align: center;
+}
+
+.hamin-box h3 {
+  margin: 0 0 8px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  line-height: 1.25;
+}
+
+.hamin-box-label {
+  display: block;
+}
+
+.hamin-emoji {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 2rem;
+  line-height: 1;
+}
+
+.hamin-box ul,
+.hamin-box ol {
+  margin: 0;
+  padding-inline-start: 1.2em;
+  text-align: right;
+  font-size: 0.95rem;
+  line-height: 1.5;
+}
+
+.hamin-heading {
+  margin: 20px 0 12px;
+  text-align: center;
+  font-size: clamp(1.4rem, 6vw, 1.75rem);
+  font-weight: 900;
+  color: #4a2c18;
+}
+
+.hamin-video {
+  width: min(100%, 300px);
+  aspect-ratio: 9 / 16;
+  margin: 0 auto 20px;
+  border-radius: 22px;
+  overflow: hidden;
+  background: #2e1a0d;
+  box-shadow: 0 14px 30px rgba(46, 26, 13, 0.3);
+}
+
+.hamin-video iframe {
+  width: 100%;
+  height: 100%;
+  border: 0;
+  display: block;
+}
+
+@media (max-width: 340px) {
+  .hamin-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 760px) {
+  .hamin-page {
+    padding: 32px 24px;
+  }
+
+  .hamin-card {
+    width: min(100%, 860px);
+    padding: 28px 32px 30px;
+  }
+
+  .hamin-logo {
+    width: 240px;
+  }
+
+  .hamin-grid {
+    gap: 18px;
+  }
+
+  .hamin-box {
+    padding: 18px 20px;
+  }
+
+  .hamin-box ul,
+  .hamin-box ol {
+    font-size: 1rem;
+  }
+
+  .hamin-video {
+    width: 280px;
+  }
+}

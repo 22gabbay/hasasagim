@@ -1,27 +1,70 @@
-import { Link } from "react-router-dom";
-import backgroundMobile from "../assets/background-mobile.webp";
-import backgroundDesktop from "../assets/background-desktop.webp";
+import { useEffect } from "react";
+import { haminRecipes, haminVideoId } from "../hamin.js";
+import haminLogo from "../assets/hamin-logo.png";
+import "./Hamin.css";
+
+function RecipeCard({ recipe, title, showEmoji, children }) {
+  return (
+    <article className="hamin-box" style={{ "--box-bg": recipe.background }}>
+      {showEmoji && <span className="hamin-emoji" aria-hidden="true">{recipe.emoji}</span>}
+      <h3>
+        <span className="hamin-box-label">{title}</span>
+        {recipe.name}
+      </h3>
+      {children}
+    </article>
+  );
+}
 
 function Hamin() {
+  useEffect(() => {
+    const previousTitle = document.title;
+    document.title = "Hamin | Hasasagim";
+    return () => {
+      document.title = previousTitle;
+    };
+  }, []);
+
   return (
-    <main
-      className="page"
-      style={{
-        "--background-mobile": `url(${backgroundMobile})`,
-        "--background-desktop": `url(${backgroundDesktop})`,
-      }}
-    >
-      <section className="card" aria-label="Hamin">
-        <div className="headline">
-          <p className="eyebrow">HASASAGIM</p>
-          <h1>Hamin</h1>
+    <main className="hamin-page">
+      <section className="hamin-card" aria-label="Hamin">
+        <img className="hamin-logo" src={haminLogo} alt="אין מופע בלי חמין" />
+
+        <div className="hamin-grid">
+          {haminRecipes.map((recipe) => (
+            <RecipeCard recipe={recipe} title="מצרכים" showEmoji key={recipe.key}>
+              <ul>
+                {recipe.ingredients.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            </RecipeCard>
+          ))}
         </div>
 
-        <nav className="links">
-          <Link className="link-button" to="/">
-            <span className="link-title">חזרה לעמוד הראשי</span>
-          </Link>
-        </nav>
+        <h2 className="hamin-heading">יאללה, מכינים חמין!</h2>
+
+        <div className="hamin-video">
+          <iframe
+            src={`https://www.youtube-nocookie.com/embed/${haminVideoId}`}
+            title="Hamin"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            referrerPolicy="strict-origin-when-cross-origin"
+            allowFullScreen
+          />
+        </div>
+
+        <div className="hamin-grid">
+          {haminRecipes.map((recipe) => (
+            <RecipeCard recipe={recipe} title="אופן ההכנה" key={recipe.key}>
+              <ol>
+                {recipe.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+            </RecipeCard>
+          ))}
+        </div>
       </section>
     </main>
   );
