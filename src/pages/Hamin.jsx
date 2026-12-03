@@ -52,7 +52,6 @@ function Steps({ recipe }) {
           </section>
         );
       })}
-      {recipe.outro && <p className="hamin-outro">{recipe.outro}</p>}
     </>
   );
 }

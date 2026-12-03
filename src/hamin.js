@@ -91,6 +91,5 @@ export const haminRecipes = [
         ],
       },
     ],
-    outro: "בתיאבון!!!!",
   },
 ];
